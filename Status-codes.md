@@ -3,6 +3,7 @@
 | 1    | Success               | The request was successful                                                             | PoGO RPC                |
 | 2    | Success               | The request was successful                                                            | PoGO RPC                |
 | 3    | Invalid input         | The data sent was invalid                                                                | PoGO RPC                |
+| 51   | Not implemented       | The type of request you are making is not (yet) part of the game                         | Requests to the servers |
 | 52   | Rate limiting         | You are sending too many requests to the servers. Calm down!                             | Requests to the servers |
 | 53   | Redirection           | Client is being redirected to the given PLFE                                             | PoGO RPC                |
 | 102  | Invalid auth token/auth token timed out | The authentication token you sent to the servers was incorrect | Requests to the servers |
