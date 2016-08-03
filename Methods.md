@@ -212,7 +212,7 @@ Provides cell IDs of nearby cells based on the given coords and radius.
 | --- | --- | --- |
 | lat | <code>number</code> | Latitude |
 | lng | <code>number</code> | Longitude |
-| radius | <code>number</code> | Radius of the square _(optional)_ |
+| radius | <code>number</code> | Radius of the square in cells _(optional)_ _(default value is 3)_ |
 
 ### `splitInventory(inventory)` ⇒ <code>object</code> *(static)*
 Takes a `getInventory()` response and separates it into pokemon, items, candies, player
