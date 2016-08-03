@@ -3,7 +3,7 @@
 	* [Basic Usage](Usage#basic-usage)
 	* [Batch mode](Usage#batch-mode)
 	* [Examples](Usage#examples)
-* API documentation
+* [API documentation](API-Documentation)
 	* [`pogobuf.Client` methods](pogobuf.Client-Methods)
 	* [`pogobuf.Client` Pokémon Go API methods](pogobuf.Client-Pokémon-Go-API-Methods)
 	* [`pogobuf.Client` Events](Events)
