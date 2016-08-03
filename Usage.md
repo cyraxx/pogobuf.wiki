@@ -48,7 +48,7 @@ login.login('username', 'password')
 });
 ```
 
-For more details, see the [API documentation](https://github.com/cyraxx/pogobuf/wiki/Methods) or [the example scripts](https://github.com/cyraxx/pogobuf/blob/master/examples).
+For more details, see the [API documentation](API-documentation) or [the example scripts](https://github.com/cyraxx/pogobuf/blob/master/examples).
 
 ### Batch mode
 The Pokémon Go API offers the ability to send multiple requests in one call. To do this you can use pogobuf's batch mode:
