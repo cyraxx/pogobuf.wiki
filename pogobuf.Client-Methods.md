@@ -1,4 +1,7 @@
 ## `pogobuf.Client` Methods
+
+Note that this page only lists the methods that deal with the client itself. The Pokémon Go API methods (which are also methods of `pogobuf.Client`) are on a [separate page](pogobuf.Client-Pokémon-Go-API-Methods).
+
 #### `setAuthInfo(authType, authToken)`
 Sets the authentication type and token (required before making API calls).
 
