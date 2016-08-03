@@ -1,5 +1,7 @@
 ## `pogobuf.Client` Pokémon Go API methods
 
+Each of these methods returns a Promise that will be resolved with the response message object (or `true` if there was no response message) unless you are using [batch mode](Usage#batch-mode).
+
 #### `addFortModifier(modifierItemID, fortID)` ⇒ <code>Promise</code>
 Adds a modifier to a fort.
 ###### Params
