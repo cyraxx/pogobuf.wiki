@@ -10,4 +10,4 @@
 | 200  | Success               | The request was successful                                                              | Requests to the servers |
 | 302  | Redirection           | When logging in with PTC, redirection should not happen                                   | PTC login               |
 | 403  | Forbidden             | Your server ISP or IP range is blocked. Use proxy or switch ISP.                         | Requests to the servers |
-| 500  | Internal server error | The server you tried to use is down/has a bug.                                           | PTC login               |
+| 500  | Internal server error | The server you tried to use is down/has a bug or the data you submitted caused a fatal error.                                           | PTC login               |
