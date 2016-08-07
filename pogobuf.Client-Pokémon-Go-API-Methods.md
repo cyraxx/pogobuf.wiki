@@ -228,9 +228,11 @@ Adds a modifier to a fort.
 | cellIDs | `integer (uint64)` |
 | sinceTimestamps | `integer (int64)` |
 
-#### `getPlayer()` ⇒ `Promise`
+#### `getPlayer(appVersion)` ⇒ `Promise`
 ###### Params
-(no parameters required)
+| Name | Type |
+|---|---|
+| appVersion | `string` |
 
 #### `getPlayerProfile(playerName)` ⇒ `Promise`
 ###### Params
