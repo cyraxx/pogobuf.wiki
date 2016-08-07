@@ -47,3 +47,12 @@ Sets a proxy address to use for the HTTPS RPC requests.
 | Param | Type |
 | --- | --- |
 | proxy | <code>string</code> |
+
+#### `setMapObjectsThrottlingEnabled(enable)`
+Enables or disables the built-in throttling of getMapObjects() calls based on the
+minimum refresh setting received from the server. Enabled by default, disable if you
+want to manage your own throttling.
+
+| Param | Type |
+| --- | --- |
+| enable | <code>boolean</code> |
