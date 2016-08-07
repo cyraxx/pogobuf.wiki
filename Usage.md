@@ -1,5 +1,9 @@
+<img align="right" width="200" src="https://octodex.github.com/images/setuptocat.jpg" alt="Setuptocat">
 ### Installation
 `npm install pogobuf --save`
+
+##### Development version
+`npm install git+https://github.com/cyraxx/pogobuf.git`
 
 ### Basic Usage
 Generally, every method that makes an API call returns an ES6 Promise that will be resolved with the response message object (or `true` if there was no response message).
@@ -70,5 +74,6 @@ client.batchStart()
     });
 ```
 
+<img src="https://octodex.github.com/images/inspectocat.jpg" width="200" align="left">
 ### Examples
 You can find more examples in the [examples](https://github.com/cyraxx/pogobuf/tree/master/examples) directory.
