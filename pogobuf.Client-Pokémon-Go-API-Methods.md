@@ -290,7 +290,26 @@ Adds a modifier to a fort.
 | pokemonID | `integer (fixed64)` |
 
 #### `setAvatar(skin, hair, shirt, pants, hat, shoes, gender, eyes, backpack)` ⇒ `Promise`
+###### Params
+| Name | Type |
+|---|---|
+| skin | `integer (int32)` |
+| hair | `integer (int32)` |
+| shirt | `integer (int32)` |
+| pants | `integer (int32)` |
+| hat | `integer (int32)` |
+| shoes | `integer (int32)` |
+| gender | `enum (gender)` |
+| eyes | `integer (int32)` |
+| backpack | `integer (int32)` |
+
 #### `setContactSettings(sendMarketingEmails, sendPushNotifications)` ⇒ `Promise`
+###### Params
+| Name | Type |
+|---|---|
+| sendMarketingEmails | `boolean` |
+| sendPushNotifications | `boolean` |
+
 #### `setFavoritePokemon(pokemonID, isFavorite)` ⇒ `Promise`
 ###### Params
 | Name | Type |
