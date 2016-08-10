@@ -14,7 +14,7 @@ Sets the authentication type and token (required before making API calls).
 Sets the player's latitude and longitude.
 Note that this does not actually update the player location on the server, it only sets
 the location to be used in following API calls. To update the location on the server you
-probably want to call `updatePlayer`.
+probably want to call `playerUpdate`.
 
 | Param | Type | Description |
 | --- | --- | --- |
