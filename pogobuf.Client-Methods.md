@@ -56,3 +56,10 @@ want to manage your own throttling.
 | Param | Type |
 | --- | --- |
 | enable | <code>boolean</code> |
+
+#### `setAutomaticLongConversionEnabled(enable)`
+Enables or disables automatic conversion of Long.js objects to readable format (integer or string) with `Utils.convertLongs`. Enabled by default.
+
+| Param | Type |
+| --- | ---|
+| enable | <code>boolean</code> |
