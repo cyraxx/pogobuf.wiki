@@ -40,3 +40,10 @@ Utility method to get the Individual Values from Pokémon
 | Param | Type | Description |
 | --- | --- | --- |
 | pokemon | <code>object</code> | A `pokemon_data` structure |
+
+### `convertLongs(object)` ⇒ <code>object</code> *(static)*
+Takes an object and converts all Long.js objects to integers or strings and returns the object with readable longs.
+
+| Param | Type | Description |
+| --- | ---| --- |
+| object | <code>object</code> | An object |
