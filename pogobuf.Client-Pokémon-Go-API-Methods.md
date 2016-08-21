@@ -12,7 +12,10 @@ Adds a modifier to a fort.
 | fortID | `string` |
 
 ###### Response
-(no response)
+| Name | Type | Description | 
+|---|---|---|
+| result | `enum (AddFortModifierResponse.Result)` | 0 = NO\_RESULT\_SET<br>1 = SUCCESS<br>2 = FORT\_ALREADY\_HAS\_MODIFIER<br>3 = TOO\_FAR\_AWAY<br>4 = NO\_ITEM\_IN\_INVENTORY<br> |
+| fort\_details | `enum (FortDetailsResponse)` |  |
 
 ###### Fort modifiers
 | Item name | Item | Description |
@@ -342,13 +345,14 @@ Adds a modifier to a fort.
 |---|---|---|
 | download\_urls | `enum (DownloadUrlEntry)` |  |
 
-#### `getGymDetails(gymID, gymLatitude, gymLongitude)` ⇒ `Promise`
+#### `getGymDetails(gymID, gymLatitude, gymLongitude, clientVersion)` ⇒ `Promise`
 ###### Params
 | Name | Type |
 |---|---|
 | gymID | `string` |
 | gymLatitude | `double` |
 | gymLongitude | `double` |
+| clientVersion | `string` |
 
 ###### Response
 | Name | Type | Description | 
@@ -412,11 +416,9 @@ Adds a modifier to a fort.
 | map\_cells | `unknown (Map.MapCell)` |  |
 | status | `unknown (Map.MapObjectsStatus)` |  |
 
-#### `getPlayer(appVersion)` ⇒ `Promise`
+#### `getPlayer()` ⇒ `Promise`
 ###### Params
-| Name | Type |
-|---|---|
-| appVersion | `string` |
+(no parameters required)
 
 ###### Response
 | Name | Type | Description | 
