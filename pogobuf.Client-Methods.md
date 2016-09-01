@@ -10,7 +10,7 @@ Sets the authentication type and token (required before making API calls).
 | authType | <code>string</code> | Authentication provider type (`ptc` or `google`) |
 | authToken | <code>string</code> | Authentication token received from authentication provider |
 
-#### `setPosition(latitude, longitude, [altitude])`
+#### `setPosition(latitude, longitude, [accuracy])`
 Sets the player's latitude and longitude.
 Note that this does not actually update the player location on the server, it only sets
 the location to be used in following API calls. To update the location on the server you
@@ -20,7 +20,7 @@ probably want to call `playerUpdate`.
 | --- | --- | --- |
 | latitude | <code>number</code> | The player's latitude |
 | longitude | <code>number</code> | The player's longitude |
-| altitude | <code>number</code> | The player's altitude _(optional)_ |
+| accuracy | <code>number</code> | The location accuracy in m _(optional)_ |
 
 #### `init()` ⇒ <code>Promise</code>
 Performs the initial API call.
