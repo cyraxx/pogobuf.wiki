@@ -3,7 +3,6 @@
 Each of these methods returns a Promise that will be resolved with the response message object (or `true` if there was no response message) unless you are using [batch mode](Usage#batch-mode).
 
 #### `addFortModifier(modifierItemID, fortID)` ⇒ `Promise`
-###### Params
 Adds a modifier to a fort.
 ###### Params
 | Name | Type |
@@ -12,7 +11,7 @@ Adds a modifier to a fort.
 | fortID | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (AddFortModifierResponse.Result)` | 0 = NO\_RESULT\_SET<br>1 = SUCCESS<br>2 = FORT\_ALREADY\_HAS\_MODIFIER<br>3 = TOO\_FAR\_AWAY<br>4 = NO\_ITEM\_IN\_INVENTORY<br> |
 | fort\_details | `enum (FortDetailsResponse)` |  |
@@ -71,6 +70,18 @@ Adds a modifier to a fort.
 | awarded_badges | `repeated BadgeType` | Badge types |
 | awarded\_badge\_levels | `repeated integer (integer (int32))` | Badge levels |
 
+#### `checkChallenge(isDebugRequest)` ⇒ `Promise`
+###### Params
+| Name | Type |
+|---|---|---|
+| debug\_request | `boolean` |
+
+###### Response
+| Name | Type | Description |
+|---|---|---|
+| show\_challenge | `boolean` |  |
+| challenge\_url | `string` |  |
+
 #### `checkCodenameAvailable(codename)` ⇒ `Promise`
 ###### Params
 | Name | Type |
@@ -96,7 +107,7 @@ Adds a modifier to a fort.
 (no parameters required)
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (CollectDailyBonusResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = FAILURE<br>3 = TOO\_SOON<br> |
 
@@ -105,7 +116,7 @@ Adds a modifier to a fort.
 (no parameters required)
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (CollectDailyDefenderBonusResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = FAILURE<br>3 = TOO\_SOON<br>4 = NO\_DEFENDERS<br> |
 | currency\_type | `string` |  |
@@ -120,7 +131,7 @@ Adds a modifier to a fort.
 | fortID | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `Result` |  |
 | pokemon\_data | `enum (PokemonData)` |  |
@@ -131,7 +142,7 @@ Adds a modifier to a fort.
 (no parameters required)
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | success | `boolean` |  |
 | item\_templates | `enum (DownloadItemTemplatesResponse.ItemTemplate)` |  |
@@ -164,7 +175,7 @@ Adds a modifier to a fort.
 | appVersion | `integer (uint32)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (DownloadRemoteConfigVersionResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br> |
 | item\_templates\_timestamp\_ms | `integer (uint64)` |  |
@@ -177,7 +188,7 @@ Adds a modifier to a fort.
 | hash | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | error | `string` |  |
 | hash | `string` |  |
@@ -188,7 +199,7 @@ Adds a modifier to a fort.
 (no parameters required)
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | context | `string` |  |
 
@@ -200,7 +211,7 @@ Adds a modifier to a fort.
 | spawnPointID | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | wild\_pokemon | `unknown (Map.Pokemon.WildPokemon)` |  |
 | background | `Background` |  |
@@ -214,7 +225,7 @@ Adds a modifier to a fort.
 | pokemonID | `enum (PokemonId)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (EncounterTutorialCompleteResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_INVALID\_POKEMON<br> |
 | pokemon\_data | `enum (PokemonData)` |  |
@@ -227,7 +238,7 @@ Adds a modifier to a fort.
 | badgeType | `enum (BadgeType)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (EquipBadgeResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = COOLDOWN\_ACTIVE<br>3 = NOT\_QUALIFIED<br> |
 | equipped | `enum (Player.EquippedBadge)` |  |
@@ -239,7 +250,7 @@ Adds a modifier to a fort.
 | pokemonID | `integer (fixed64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (EvolvePokemonResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = FAILED\_POKEMON\_MISSING<br>3 = FAILED\_INSUFFICIENT\_RESOURCES<br>4 = FAILED\_POKEMON\_CANNOT\_EVOLVE<br>5 = FAILED\_POKEMON\_IS\_DEPLOYED<br> |
 | evolved\_pokemon\_data | `enum (PokemonData)` |  |
@@ -254,9 +265,9 @@ Adds a modifier to a fort.
 | pokemonID | `integer (fixed64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
-| result | `enum (FortDeployPokemonResponse.Result)` | 0 = NO\_RESULT\_SET<br>1 = SUCCESS<br>2 = ERROR\_ALREADY\_HAS\_POKEMON\_ON\_FORT<br>3 = ERROR\_OPPOSING\_TEAM\_OWNS\_FORT<br>4 = ERROR\_FORT\_IS\_FULL<br>5 = ERROR\_NOT\_IN\_RANGE<br>6 = ERROR\_PLAYER\_HAS\_NO\_TEAM<br>7 = ERROR\_POKEMON\_NOT\_FULL\_HP<br>8 = ERROR\_PLAYER\_BELOW\_MINIMUM\_LEVEL<br> |
+| result | `enum (FortDeployPokemonResponse.Result)` | 0 = NO\_RESULT\_SET<br>1 = SUCCESS<br>2 = ERROR\_ALREADY\_HAS\_POKEMON\_ON\_FORT<br>3 = ERROR\_OPPOSING\_TEAM\_OWNS\_FORT<br>4 = ERROR\_FORT\_IS\_FULL<br>5 = ERROR\_NOT\_IN\_RANGE<br>6 = ERROR\_PLAYER\_HAS\_NO\_TEAM<br>7 = ERROR\_POKEMON\_NOT\_FULL\_HP<br>8 = ERROR\_PLAYER\_BELOW\_MINIMUM\_LEVEL<br>9 = ERROR\_POKEMON\_IS\_BUDDY |
 | fort\_details | `enum (FortDetailsResponse)` |  |
 | pokemon\_data | `enum (PokemonData)` |  |
 | gym\_state | `enum (Gym.GymState)` |  |
@@ -270,7 +281,7 @@ Adds a modifier to a fort.
 | fortLongitude | `double` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | fort\_id | `string` |  |
 | team\_color | `enum (TeamColor)` |  |
@@ -294,7 +305,7 @@ Adds a modifier to a fort.
 | pokemonID | `integer (fixed64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (FortRecallPokemonResponse.Result)` | 0 = NO\_RESULT\_SET<br>1 = SUCCESS<br>2 = ERROR\_NOT\_IN\_RANGE<br>3 = ERROR\_POKEMON\_NOT\_ON\_FORT<br>4 = ERROR\_NO\_PLAYER<br> |
 | fort\_details | `enum (FortDetailsResponse)` |  |
@@ -308,9 +319,9 @@ Adds a modifier to a fort.
 | fortLongitude | `double` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
-| result | `enum (FortSearchResponse.Result)` | 0 = NO\_RESULT\_SET<br>1 = SUCCESS<br>2 = OUT\_OF\_RANGE<br>3 = IN\_COOLDOWN\_PERIOD<br>4 = INVENTORY\_FULL<br> |
+| result | `enum (FortSearchResponse.Result)` | 0 = NO\_RESULT\_SET<br>1 = SUCCESS<br>2 = OUT\_OF\_RANGE<br>3 = IN\_COOLDOWN\_PERIOD<br>4 = INVENTORY\_FULL<br>5 = EXCEEDED\_DAILY\_LIMIT |
 | items\_awarded | `unknown (Inventory.Item.ItemAward)` |  |
 | gems\_awarded | `integer (int32)` |  |
 | pokemon\_data\_egg | `enum (PokemonData)` |  |
@@ -329,10 +340,21 @@ Adds a modifier to a fort.
 | appVersion | `integer (uint32)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | digest | `enum (AssetDigestEntry)` |  |
 | timestamp\_ms | `integer (uint64)` |  |
+
+#### `getBuddyWalked()` ⇒ `Promise`
+###### Params
+No parameters for message GetBuddyWalkedMessage
+
+###### Response
+| Name | Type | Description |
+|---|---|---|
+| success | `boolean` |  |
+| family\_candy\_id | enum (PokemonFamilyId) |  |
+| candy\_earned\_count | integer (int32) |  |
 
 #### `getDownloadURLs(assetIDs)` ⇒ `Promise`
 ###### Params
@@ -341,7 +363,7 @@ Adds a modifier to a fort.
 | assetIDs | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | download\_urls | `enum (DownloadUrlEntry)` |  |
 
@@ -355,7 +377,7 @@ Adds a modifier to a fort.
 | clientVersion | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | gym\_state | `enum (Gym.GymState)` |  |
 | name | `string` |  |
@@ -368,7 +390,7 @@ Adds a modifier to a fort.
 (no parameters required)
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | success | `boolean` |  |
 | pokemon\_id | `integer (fixed64)` |  |
@@ -381,7 +403,7 @@ Adds a modifier to a fort.
 (no parameters required)
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (GetIncensePokemonResponse.Result)` | 0 = INCENSE\_ENCOUNTER\_UNKNOWN<br>1 = INCENSE\_ENCOUNTER\_AVAILABLE<br>2 = INCENSE\_ENCOUNTER\_NOT\_AVAILABLE<br> |
 | pokemon\_id | `enum (PokemonId)` |  |
@@ -398,7 +420,7 @@ Adds a modifier to a fort.
 | lastTimestamp | `integer (int64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | success | `boolean` |  |
 | inventory\_delta | `unknown (Inventory.InventoryDelta)` |  |
@@ -411,17 +433,23 @@ Adds a modifier to a fort.
 | sinceTimestamps | `integer (int64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | map\_cells | `unknown (Map.MapCell)` |  |
 | status | `unknown (Map.MapObjectsStatus)` |  |
 
 #### `getPlayer()` ⇒ `Promise`
 ###### Params
-(no parameters required)
+No parameters required in pogobuf, but proto says:
+
+| Name | Type |
+|---|---|
+| player\_locale | `GetPlayerMessage.PlayerLocale` |
+| country | `string` |
+| language | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (GetPlayerProfileResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br> |
 | start\_time | `integer (int64)` |  |
@@ -434,7 +462,7 @@ Adds a modifier to a fort.
 | playerName | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | success | `boolean` |  |
 | player\_data | `enum (PlayerData)` |  |
@@ -444,7 +472,7 @@ Adds a modifier to a fort.
 (no parameters required)
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | codenames | `string` |  |
 | success | `boolean` |  |
@@ -457,7 +485,7 @@ Adds a modifier to a fort.
 | encounterLocation | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (IncenseEncounterResponse.Result)` | 0 = INCENSE\_ENCOUNTER\_UNKNOWN<br>1 = INCENSE\_ENCOUNTER\_SUCCESS<br>2 = INCENSE\_ENCOUNTER\_NOT\_AVAILABLE<br>3 = POKEMON\_INVENTORY\_FULL<br> |
 | pokemon\_data | `enum (PokemonData)` |  |
@@ -470,7 +498,7 @@ Adds a modifier to a fort.
 | level | `integer (int32)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (LevelUpRewardsResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = AWARDED\_ALREADY<br> |
 | items\_awarded | `unknown (Inventory.Item.ItemAward)` |  |
@@ -485,7 +513,7 @@ Adds a modifier to a fort.
 | sendPushNotifications | `boolean` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | success | `boolean` |  |
 | player\_data | `enum (PlayerData)` |  |
@@ -498,7 +526,7 @@ Adds a modifier to a fort.
 | nickname | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (NicknamePokemonResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_INVALID\_NICKNAME<br>3 = ERROR\_POKEMON\_NOT\_FOUND<br>4 = ERROR\_POKEMON\_IS\_EGG<br> |
 
@@ -507,7 +535,7 @@ Adds a modifier to a fort.
 (no parameters required)
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | wild\_pokemons | `unknown (Map.Pokemon.WildPokemon)` |  |
 | forts | `unknown (Map.Fort.FortData)` |  |
@@ -521,7 +549,7 @@ Adds a modifier to a fort.
 | count | `integer (int32)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (RecycleInventoryItemResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_NOT\_ENOUGH\_COPIES<br>3 = ERROR\_CANNOT\_RECYCLE\_INCUBATORS<br> |
 | new\_count | `integer (int32)` |  |
@@ -533,9 +561,9 @@ Adds a modifier to a fort.
 | pokemonID | `integer (fixed64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
-| result | `enum (ReleasePokemonResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = POKEMON\_DEPLOYED<br>3 = FAILED<br>4 = ERROR\_POKEMON\_IS\_EGG<br> |
+| result | `enum (ReleasePokemonResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = POKEMON\_DEPLOYED<br>3 = FAILED<br>4 = ERROR\_POKEMON\_IS\_EGG<br>5 = ERROR\_POKEMON\_IS\_BUDDY |
 | candy\_awarded | `integer (int32)` |  |
 
 #### `setAvatar(skin, hair, shirt, pants, hat, shoes, gender, eyes, backpack)` ⇒ `Promise`
@@ -553,10 +581,22 @@ Adds a modifier to a fort.
 | backpack | `integer (int32)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | status | `enum (SetAvatarResponse.Status)` | 0 = UNSET<br>1 = SUCCESS<br>2 = AVATAR\_ALREADY\_SET<br>3 = FAILURE<br> |
 | player\_data | `enum (PlayerData)` |  |
+
+#### `setBuddyPokemon(pokemonID)` ⇒ `Promise`
+###### Params
+| Name | Type |
+|---|---|---|
+| pokemon\_id | `integer (fixed64)` |
+
+###### Response
+| Name | Type | Description |
+|---|---|---|
+| status | `enum (SetBuddyPokemonResponse.Result)` | 0 = UNEST<br>1 = SUCCESS<br>2 = ERROR\_POKEMON\_DEPLOYED<br>3 = ERROR\_POKEMON\_NOT\_OWNED<br>4 = ERROR\_POKEMON\_IS\_EGG |
+| updated\_buddy | `enum (Data.BuddyPokemon)` |  |
 
 #### `setContactSettings(sendMarketingEmails, sendPushNotifications)` ⇒ `Promise`
 ###### Params
@@ -566,7 +606,7 @@ Adds a modifier to a fort.
 | sendPushNotifications | `boolean` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | status | `enum (SetContactSettingsResponse.Status)` | 0 = UNSET<br>1 = SUCCESS<br>2 = FAILURE<br> |
 | player\_data | `enum (PlayerData)` |  |
@@ -579,7 +619,7 @@ Adds a modifier to a fort.
 | isFavorite | `boolean` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (SetFavoritePokemonResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_POKEMON\_NOT\_FOUND<br>3 = ERROR\_POKEMON\_IS\_EGG<br> |
 
@@ -590,7 +630,7 @@ Adds a modifier to a fort.
 | team | `enum (TeamColor)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | status | `enum (SetPlayerTeamResponse.Status)` | 0 = UNSET<br>1 = SUCCESS<br>2 = TEAM\_ALREADY\_SET<br>3 = FAILURE<br> |
 | player\_data | `enum (PlayerData)` |  |
@@ -600,7 +640,7 @@ Adds a modifier to a fort.
 (no parameters required)
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (SfidaActionLogResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br> |
 | log\_entries | `enum (Logs.ActionLogEntry)` |  |
@@ -614,7 +654,7 @@ Adds a modifier to a fort.
 | defendingPokemonID | `integer (fixed64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (StartGymBattleResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_GYM\_NOT\_FOUND<br>3 = ERROR\_GYM\_NEUTRAL<br>4 = ERROR\_GYM\_WRONG\_TEAM<br>5 = ERROR\_GYM\_EMPTY<br>6 = ERROR\_INVALID\_DEFENDER<br>7 = ERROR\_TRAINING\_INVALID\_ATTACKER\_COUNT<br>8 = ERROR\_ALL\_POKEMON\_FAINTED<br>9 = ERROR\_TOO\_MANY\_BATTLES<br>10 = ERROR\_TOO\_MANY\_PLAYERS<br>11 = ERROR\_GYM\_BATTLE\_LOCKOUT<br>12 = ERROR\_PLAYER\_BELOW\_MINIMUM\_LEVEL<br>13 = ERROR\_NOT\_IN\_RANGE<br> |
 | battle\_start\_timestamp\_ms | `integer (int64)` |  |
@@ -630,7 +670,7 @@ Adds a modifier to a fort.
 | pokemonID | `integer (fixed64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (UpgradePokemonResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_POKEMON\_NOT\_FOUND<br>3 = ERROR\_INSUFFICIENT\_RESOURCES<br>4 = ERROR\_UPGRADE\_NOT\_AVAILABLE<br>5 = ERROR\_POKEMON\_IS\_DEPLOYED<br> |
 | upgraded\_pokemon | `enum (PokemonData)` |  |
@@ -642,7 +682,7 @@ Adds a modifier to a fort.
 | itemID | `integer (ItemId)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (UseIncenseResponse.Result)` | 0 = UNKNOWN<br>1 = SUCCESS<br>2 = INCENSE\_ALREADY\_ACTIVE<br>3 = NONE\_IN\_INVENTORY<br>4 = LOCATION\_UNSET<br> |
 | applied\_incense | `unknown (Inventory.AppliedItem)` |  |
@@ -656,7 +696,7 @@ Adds a modifier to a fort.
 | spawnPointID | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | success | `boolean` |  |
 | item\_capture\_mult | `double` |  |
@@ -674,7 +714,7 @@ Adds a modifier to a fort.
 | pokemonID | `integer (uint64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (UseItemEggIncubatorResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_INCUBATOR\_NOT\_FOUND<br>3 = ERROR\_POKEMON\_EGG\_NOT\_FOUND<br>4 = ERROR\_POKEMON\_ID\_NOT\_EGG<br>5 = ERROR\_INCUBATOR\_ALREADY\_IN\_USE<br>6 = ERROR\_POKEMON\_ALREADY\_INCUBATING<br>7 = ERROR\_INCUBATOR\_NO\_USES\_REMAINING<br> |
 | egg\_incubator | `unknown (Inventory.EggIncubator)` |  |
@@ -687,7 +727,7 @@ Adds a modifier to a fort.
 | gymID | `string` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | enum (UseItemGymResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_CANNOT\_USE<br>3 = ERROR\_NOT\_IN\_RANGE<br> |
 | updated\_gp | `integer (int64)` |  |
@@ -700,7 +740,7 @@ Adds a modifier to a fort.
 | pokemonID | `integer (fixed64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (UseItemPotionResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_NO\_POKEMON<br>3 = ERROR\_CANNOT\_USE<br>4 = ERROR\_DEPLOYED\_TO\_FORT<br> |
 | stamina | `integer (int32)` |  |
@@ -713,7 +753,7 @@ Adds a modifier to a fort.
 | pokemonID | `integer (fixed64)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (UseItemReviveResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_NO\_POKEMON<br>3 = ERROR\_CANNOT\_USE<br>4 = ERROR\_DEPLOYED\_TO\_FORT<br> |
 
@@ -724,7 +764,18 @@ Adds a modifier to a fort.
 | itemID | `integer (ItemId)` |
 
 ###### Response
-| Name | Type | Description | 
+| Name | Type | Description |
 |---|---|---|
 | result | `enum (UseItemXpBoostResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_INVALID\_ITEM\_TYPE<br>3 = ERROR\_XP\_BOOST\_ALREADY\_ACTIVE<br>4 = ERROR\_NO\_ITEMS\_REMAINING<br>5 = ERROR\_LOCATION\_UNSET<br> |
 | applied\_items | `unknown (Inventory.AppliedItems)` |  |
+
+#### `verifyChallenge(token)` ⇒ `Promise`
+###### Params
+| Name | Type |
+|---|---|
+| token | `string` |
+
+###### Response
+| Name | Type | Description |
+|---|---|---|
+| success | `boolean` |  |
