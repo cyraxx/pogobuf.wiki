@@ -2,6 +2,8 @@
 
 Each of these methods returns a Promise that will be resolved with the response message object (or `true` if there was no response message) unless you are using [batch mode](Usage#batch-mode).
 
+Use <kbd>⌘ (cmd)</kbd> + <kbd>F</kbd> or <kbd>CTRL</kbd> + <kbd>F</kbd> to search methods.
+
 #### `addFortModifier(modifierItemID, fortID)` ⇒ `Promise`
 Adds a modifier to a fort.
 ###### Params
@@ -22,6 +24,8 @@ Adds a modifier to a fort.
 | Lure | TROY_DISK | Basic lure|
 
 #### `attackGym(gymID, battleID, attackActions, lastRetrievedAction)` ⇒ `Promise`
+Attack a gym
+
 ###### Params
 | Name | Type |
 | --- | --- |
@@ -40,6 +44,8 @@ Adds a modifier to a fort.
 | active_attacker | `BattlePokemonInfo` | Current attacker |
 
 #### `catchPokemon(encounterID, pokeballItemID, normalizedReticleSize, spawnPointID, hitPokemon, spinModifier, normalizedHitPosition)` ⇒ `Promise`
+Catch a pokemon
+
 ###### Params
 | Name | Type |
 | --- | --- |
@@ -60,6 +66,8 @@ Adds a modifier to a fort.
 | capture_award | `CaptureAward` | Awards from capture |
 
 #### `checkAwardedBadges()` ⇒ `Promise`
+Checks awarded badges
+
 ###### Params
 (no parameters required)
 
@@ -71,6 +79,8 @@ Adds a modifier to a fort.
 | awarded\_badge\_levels | `repeated integer (integer (int32))` | Badge levels |
 
 #### `checkChallenge(isDebugRequest)` ⇒ `Promise`
+Checks challenge (captcha?)
+
 ###### Params
 | Name | Type |
 |---|---|---|
@@ -83,6 +93,8 @@ Adds a modifier to a fort.
 | challenge\_url | `string` |  |
 
 #### `checkCodenameAvailable(codename)` ⇒ `Promise`
+Checks if codename (or username) is free to use.
+
 ###### Params
 | Name | Type |
 | --- | --- |
@@ -97,12 +109,16 @@ Adds a modifier to a fort.
 | status | `enum (CheckCodenameAvailableResponse.Status)` | 0 = UNSET<br>1 = SUCCESS<br>2= CODENAME\_NOT\_AVAILABLE<br>3 = CODENAME\_NOT\_VALID<br>4 = CURRENT\_OWNER<br>5 = CODENAME\_CHANGE\_NOT\_ALLOWED |
 
 #### `claimCodename(codename)` ⇒ `Promise`
+Claims a codename (or username).
+
 ###### Params
 | Name | Type |
 |---|---|
 | codename | `string` |
 
 #### `collectDailyBonus()` ⇒ `Promise`
+Collects daily bonus.
+
 ###### Params
 (no parameters required)
 
@@ -112,6 +128,8 @@ Adds a modifier to a fort.
 | result | `enum (CollectDailyBonusResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = FAILURE<br>3 = TOO\_SOON<br> |
 
 #### `collectDailyDefenderBonus()` ⇒ `Promise`
+Collects daily defender bonus.
+
 ###### Params
 (no parameters required)
 
@@ -124,6 +142,8 @@ Adds a modifier to a fort.
 | defenders\_count | `integer (int32)` |  |
 
 #### `diskEncounter(encounterID, fortID)` ⇒ `Promise`
+Encounters a pokémon spawned from a lure (or a pokéstop).
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -138,6 +158,8 @@ Adds a modifier to a fort.
 | capture\_probability | `enum (Capture.CaptureProbability)` |  |
 
 #### `downloadItemTemplates()` ⇒ `Promise`
+Downloads item templates.
+
 ###### Params
 (no parameters required)
 
@@ -165,6 +187,8 @@ Adds a modifier to a fort.
 | equipped\_badges | `unknown (Settings.Master.EquippedBadgeSettings)` |  |
 
 #### `downloadRemoteConfigVersion(platform, deviceManufacturer, deviceModel, locale, appVersion)` ⇒ `Promise`
+Sends information about device and returns with asset and item template information.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -182,6 +206,8 @@ Adds a modifier to a fort.
 | asset\_digest\_timestamp\_ms | `integer (uint64)` |  |
 
 #### `downloadSettings(hash)` ⇒ `Promise`
+Fetches settings.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -204,6 +230,8 @@ Adds a modifier to a fort.
 | context | `string` |  |
 
 #### `encounter(encounterID, spawnPointID)` ⇒ `Promise`
+Encounters a wild pokemon.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -219,6 +247,8 @@ Adds a modifier to a fort.
 | capture\_probability | `enum (Capture.CaptureProbability)` |  |
 
 #### `encounterTutorialComplete(pokemonID)` ⇒ `Promise`
+Triggered when player catches one of the starter pokémon.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -232,6 +262,8 @@ Adds a modifier to a fort.
 | capture\_award | `enum (Capture.CaptureAward)` |  |
 
 #### `equipBadge(badgeType)` ⇒ `Promise`
+Equips a badge.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -244,6 +276,8 @@ Adds a modifier to a fort.
 | equipped | `enum (Player.EquippedBadge)` |  |
 
 #### `evolvePokemon(pokemonID)` ⇒ `Promise`
+Evolves a pokémon.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -258,6 +292,8 @@ Adds a modifier to a fort.
 | candy\_awarded | `integer (int32)` |  |
 
 #### `fortDeployPokemon(fortID, pokemonID)` ⇒ `Promise`
+Deploys a pokémon to a gym (or fort).
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -273,6 +309,8 @@ Adds a modifier to a fort.
 | gym\_state | `enum (Gym.GymState)` |  |
 
 #### `fortDetails(fortID, fortLatitude, fortLongitude)` ⇒ `Promise`
+Fetches information (team, pokémons, image, description, etc.) about a pokéstop or a gym (fort).
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -298,6 +336,8 @@ Adds a modifier to a fort.
 | modifiers | `unknown (Map.Fort.FortModifier)` |  |
 
 #### `fortRecallPokemon(fortID, pokemonID)` ⇒ `Promise`
+Recalls a fort pokémon.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -311,6 +351,8 @@ Adds a modifier to a fort.
 | fort\_details | `enum (FortDetailsResponse)` |  |
 
 #### `fortSearch(fortID, fortLatitude, fortLongitude)` ⇒ `Promise`
+Searches for forts.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -330,6 +372,8 @@ Adds a modifier to a fort.
 | chain\_hack\_sequence\_number | `integer (int32)` |  |
 
 #### `getAssetDigest(platform, deviceManufacturer, deviceModel, locale, appVersion)` ⇒ `Promise`
+Fetches the asset digest.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -357,6 +401,8 @@ No parameters for message GetBuddyWalkedMessage
 | candy\_earned\_count | integer (int32) |  |
 
 #### `getDownloadURLs(assetIDs)` ⇒ `Promise`
+Fetches download URLs.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -368,6 +414,8 @@ No parameters for message GetBuddyWalkedMessage
 | download\_urls | `enum (DownloadUrlEntry)` |  |
 
 #### `getGymDetails(gymID, gymLatitude, gymLongitude, clientVersion)` ⇒ `Promise`
+Fetches information about a gym.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -386,6 +434,8 @@ No parameters for message GetBuddyWalkedMessage
 | description | `string` |  |
 
 #### `getHatchedEggs()` ⇒ `Promise`
+Returns all hatched eggs and information about them.
+
 ###### Params
 (no parameters required)
 
@@ -399,6 +449,8 @@ No parameters for message GetBuddyWalkedMessage
 | stardust\_awarded | `integer (int32)` |  |
 
 #### `getIncensePokemon()` ⇒ `Promise`
+Fetches pokémons in an incense.
+
 ###### Params
 (no parameters required)
 
@@ -414,6 +466,8 @@ No parameters for message GetBuddyWalkedMessage
 | disappear\_timestamp\_ms | `integer (int64)` |  |
 
 #### `getInventory(lastTimestamp)` ⇒ `Promise`
+Fetches the inventory with a delta (0 = load all).
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -426,6 +480,8 @@ No parameters for message GetBuddyWalkedMessage
 | inventory\_delta | `unknown (Inventory.InventoryDelta)` |  |
 
 #### `getMapObjects(cellIDs, sinceTimestamps)` ⇒ `Promise`
+Fetches all objects in the map.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -439,6 +495,8 @@ No parameters for message GetBuddyWalkedMessage
 | status | `unknown (Map.MapObjectsStatus)` |  |
 
 #### `getPlayer()` ⇒ `Promise`
+Fetches player information.
+
 ###### Params
 No parameters required in pogobuf, but proto says:
 
@@ -456,6 +514,8 @@ No parameters required in pogobuf, but proto says:
 | badges | `enum (PlayerBadge)` |  |
 
 #### `getPlayerProfile(playerName)` ⇒ `Promise`
+Fetches player's profile.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -468,6 +528,8 @@ No parameters required in pogobuf, but proto says:
 | player\_data | `enum (PlayerData)` |  |
 
 #### `getSuggestedCodenames()` ⇒ `Promise`
+Suggests codenames.
+
 ###### Params
 (no parameters required)
 
@@ -478,6 +540,8 @@ No parameters required in pogobuf, but proto says:
 | success | `boolean` |  |
 
 #### `incenseEncounter(encounterID, encounterLocation)` ⇒ `Promise`
+Triggered when encountering a pokémon spawned from an incense.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -492,6 +556,8 @@ No parameters required in pogobuf, but proto says:
 | capture\_probability | `enum (Capture.CaptureProbability)` |  |
 
 #### `levelUpRewards(level)` ⇒ `Promise`
+Requests rewards when level upping.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -505,6 +571,8 @@ No parameters required in pogobuf, but proto says:
 | items\_unlocked | `unknown (Inventory.Item.ItemId)` |  |
 
 #### `markTutorialComplete(tutorialsCompleted, sendMarketingEmails, sendPushNotifications)` ⇒ `Promise`
+Completes the tutorial.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -519,6 +587,8 @@ No parameters required in pogobuf, but proto says:
 | player\_data | `enum (PlayerData)` |  |
 
 #### `nicknamePokemon(pokemonID, nickname)` ⇒ `Promise`
+Gives a nickname to a pokémon.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -542,6 +612,8 @@ No parameters required in pogobuf, but proto says:
 | forts\_nearby | `integer (int32)` |  |
 
 #### `recycleInventoryItem(itemID, count)` ⇒ `Promise`
+Deletes an inventory item.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -555,6 +627,8 @@ No parameters required in pogobuf, but proto says:
 | new\_count | `integer (int32)` |  |
 
 #### `releasePokemon(pokemonID)` ⇒ `Promise`
+Releases (or transfers) a pokémon.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -567,6 +641,8 @@ No parameters required in pogobuf, but proto says:
 | candy\_awarded | `integer (int32)` |  |
 
 #### `setAvatar(skin, hair, shirt, pants, hat, shoes, gender, eyes, backpack)` ⇒ `Promise`
+Changes player's avatar.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -599,6 +675,8 @@ No parameters required in pogobuf, but proto says:
 | updated\_buddy | `enum (Data.BuddyPokemon)` |  |
 
 #### `setContactSettings(sendMarketingEmails, sendPushNotifications)` ⇒ `Promise`
+Sets contact settings.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -612,6 +690,8 @@ No parameters required in pogobuf, but proto says:
 | player\_data | `enum (PlayerData)` |  |
 
 #### `setFavoritePokemon(pokemonID, isFavorite)` ⇒ `Promise`
+Sets a pokémon as a favorite.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -624,6 +704,8 @@ No parameters required in pogobuf, but proto says:
 | result | `enum (SetFavoritePokemonResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_POKEMON\_NOT\_FOUND<br>3 = ERROR\_POKEMON\_IS\_EGG<br> |
 
 #### `setPlayerTeam(teamColor)` ⇒ `Promise`
+Sets player's team (can be set only once).
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -646,6 +728,8 @@ No parameters required in pogobuf, but proto says:
 | log\_entries | `enum (Logs.ActionLogEntry)` |  |
 
 #### `startGymBattle(gymID, attackingPokemonIDs, defendingPokemonID)` ⇒ `Promise`
+Starts a gym battle.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -664,6 +748,8 @@ No parameters required in pogobuf, but proto says:
 | battle\_log | `enum (Battle.BattleLog)` |  |
 
 #### `upgradePokemon(pokemonID)` ⇒ `Promise`
+Upgrades or powers up a pokémon.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -676,6 +762,8 @@ No parameters required in pogobuf, but proto says:
 | upgraded\_pokemon | `enum (PokemonData)` |  |
 
 #### `useIncense(itemID)` ⇒ `Promise`
+Uses an incense.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -707,6 +795,8 @@ No parameters required in pogobuf, but proto says:
 | target\_slow | `boolean` |  |
 
 #### `useItemEggIncubator(itemID, pokemonID)` ⇒ `Promise`
+Hatches an egg.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -733,6 +823,8 @@ No parameters required in pogobuf, but proto says:
 | updated\_gp | `integer (int64)` |  |
 
 #### `useItemPotion(itemID, pokemonID)` ⇒ `Promise`
+Uses a potion to a pokémon.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -746,6 +838,8 @@ No parameters required in pogobuf, but proto says:
 | stamina | `integer (int32)` |  |
 
 #### `useItemRevive(itemID, pokemonID)` ⇒ `Promise`
+Uses a revive to a pokémon.
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -758,6 +852,8 @@ No parameters required in pogobuf, but proto says:
 | result | `enum (UseItemReviveResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_NO\_POKEMON<br>3 = ERROR\_CANNOT\_USE<br>4 = ERROR\_DEPLOYED\_TO\_FORT<br> |
 
 #### `useItemXPBoost(itemID)` ⇒ `Promise`
+Uses a lucky egg.
+
 ###### Params
 | Name | Type |
 |---|---|
