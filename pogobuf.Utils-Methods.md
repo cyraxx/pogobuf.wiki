@@ -10,7 +10,7 @@ Provides cell IDs of nearby cells based on the given coords and radius.
 
 ### `splitInventory(inventory)` ⇒ <code>object</code> *(static)*
 Takes a `getInventory()` response and separates it into pokemon, items, candies, player
-data, eggs, and pokedex.
+data, eggs, quests, and pokedex.
 
 | Param | Type | Description |
 | --- | --- | --- |
