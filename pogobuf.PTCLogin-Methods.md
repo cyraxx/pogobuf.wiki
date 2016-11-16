@@ -7,3 +7,10 @@ auth token.
 | --- | --- |
 | username | <code>string</code> |
 | password | <code>string</code> |
+
+#### `setProxy(proxy)`
+Sets a proxy address to use for the PTC login requests.
+
+| Param | Type |
+| --- | --- |
+| proxy | <code>string</code> |
