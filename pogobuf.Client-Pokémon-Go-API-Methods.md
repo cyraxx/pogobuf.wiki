@@ -498,13 +498,11 @@ Fetches all objects in the map.
 Fetches player information.
 
 ###### Params
-No parameters required in pogobuf, but proto says:
-
 | Name | Type |
 |---|---|
-| player\_locale | `GetPlayerMessage.PlayerLocale` |
 | country | `string` |
 | language | `string` |
+| timezone | `string` |
 
 ###### Response
 | Name | Type | Description |
