@@ -73,4 +73,4 @@ Accepts an object of fields that go into POGOProtos.Networking.Envelopes.Signatu
 
 | Param | Type |
 | --- | --- |
-| info | <code>object|function</code> |
+| info | <code>object\|function</code> |
