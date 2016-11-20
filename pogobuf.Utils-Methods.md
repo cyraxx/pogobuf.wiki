@@ -1,5 +1,5 @@
 ## `pogobuf.Utils` methods
-### `getCellIDs(lat, lng, [radius])` ⇒ <code>array</code> *(static)*
+### `getCellIDs(lat, lng, [radius], [level])` ⇒ <code>array</code> *(static)*
 Provides cell IDs of nearby cells based on the given coords and radius.
 
 | Param | Type | Description |
@@ -7,6 +7,7 @@ Provides cell IDs of nearby cells based on the given coords and radius.
 | lat | <code>number</code> | Latitude |
 | lng | <code>number</code> | Longitude |
 | radius | <code>number</code> | Radius of the square in cells _(optional)_ _(default value is 3)_ |
+| level | <code>number</code> | S2 cell level _(optional)_ _(default value is 15)_ |
 
 ### `splitInventory(inventory)` ⇒ <code>object</code> *(static)*
 Takes a `getInventory()` response and separates it into pokemon, items, candies, player
