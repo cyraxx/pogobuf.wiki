@@ -23,7 +23,10 @@ probably want to call `playerUpdate`.
 | accuracy | <code>number</code> | The location accuracy in m _(optional)_ |
 
 #### `init()` ⇒ <code>Promise</code>
-Performs the initial API call.
+Performs client initialization and downloads needed settings from the API.
+| Param | Type | Description |
+| --- | --- | --- |
+| downloadSettings | <code>boolean</code> | Set to false to disable API calls _(optional)_ _(default value is true)_ |
 
 #### `batchStart()` ⇒ <code>Client</code>
 Sets batch mode. All further API requests will be held and executed in one RPC call when `batchCall` is called.
@@ -33,6 +36,22 @@ Clears the list of batched requests and aborts batch mode.
 
 #### `batchCall()` ⇒ <code>Promise</code>
 Executes any batched requests.
+
+#### `setAutomaticLongConversionEnabled(enable)`
+Enables or disables automatic conversion of Long.js objects to readable format (integer or string) with `Utils.convertLongs`. Enabled by default.
+
+| Param | Type |
+| --- | ---|
+| enable | <code>boolean</code> |
+
+#### `setMapObjectsThrottlingEnabled(enable)`
+Enables or disables the built-in throttling of getMapObjects() calls based on the
+minimum refresh setting received from the server. Enabled by default, disable if you
+want to manage your own throttling.
+
+| Param | Type |
+| --- | --- |
+| enable | <code>boolean</code> |
 
 #### `setMaxTries(maxTries)`
 Sets the maximum times to try RPC calls until they succeed (default is 5 tries). Set to 1 to disable retry logic.
@@ -48,18 +67,10 @@ Sets a proxy address to use for the HTTPS RPC requests.
 | --- | --- |
 | proxy | <code>string</code> |
 
-#### `setMapObjectsThrottlingEnabled(enable)`
-Enables or disables the built-in throttling of getMapObjects() calls based on the
-minimum refresh setting received from the server. Enabled by default, disable if you
-want to manage your own throttling.
+#### `setSignatureInfo(info)`
+Sets additional fields for the envelope signature, such as device_info.
+Accepts an object of fields that go into POGOProtos.Networking.Envelopes.Signature, or a callback function that will be called for every envelope with the envelope as its single parameter and should return such an object.
 
 | Param | Type |
 | --- | --- |
-| enable | <code>boolean</code> |
-
-#### `setAutomaticLongConversionEnabled(enable)`
-Enables or disables automatic conversion of Long.js objects to readable format (integer or string) with `Utils.convertLongs`. Enabled by default.
-
-| Param | Type |
-| --- | ---|
-| enable | <code>boolean</code> |
+| info | <code>object|function</code> |
