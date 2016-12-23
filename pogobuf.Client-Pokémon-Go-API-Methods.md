@@ -77,6 +77,7 @@ Checks awarded badges
 | success | `boolean` | If boolean is true, the request was successful |
 | awarded_badges | `repeated BadgeType` | Badge types |
 | awarded\_badge\_levels | `repeated integer (integer (int32))` | Badge levels |
+| avatar\_template|_ids | `repeated string` | Avatar Template IDs |
 
 #### `checkChallenge(isDebugRequest)` ⇒ `Promise`
 Checks challenge (captcha?)
@@ -91,22 +92,6 @@ Checks challenge (captcha?)
 |---|---|---|
 | show\_challenge | `boolean` |  |
 | challenge\_url | `string` |  |
-
-#### `checkCodenameAvailable(codename)` ⇒ `Promise`
-Checks if codename (or username) is free to use.
-
-###### Params
-| Name | Type |
-| --- | --- |
-| codename | `string` |
-
-###### Response
-| Name | Type | Description |
-| --- | --- | --- |
-| codename | `string` |  |
-| user_message | `string` |  |
-| is_assignable | `boolean` | If boolean is true, the codename is assignable |
-| status | `enum (CheckCodenameAvailableResponse.Status)` | 0 = UNSET<br>1 = SUCCESS<br>2= CODENAME\_NOT\_AVAILABLE<br>3 = CODENAME\_NOT\_VALID<br>4 = CURRENT\_OWNER<br>5 = CODENAME\_CHANGE\_NOT\_ALLOWED |
 
 #### `claimCodename(codename)` ⇒ `Promise`
 Claims a codename (or username).
@@ -157,18 +142,23 @@ Encounters a pokémon spawned from a lure (or a pokéstop).
 | pokemon\_data | `enum (PokemonData)` |  |
 | capture\_probability | `enum (Capture.CaptureProbability)` |  |
 
-#### `downloadItemTemplates()` ⇒ `Promise`
+#### `downloadItemTemplates(paginate, pageOffset, pageTimestamp)` ⇒ `Promise`
 Downloads item templates.
 
 ###### Params
-(no parameters required)
+| Name | Type |
+|---|---|
+| paginate | `boolean` |
+| pageOffset | `integer` |
+| pageTimestamp | `integer (uint64)` |
 
 ###### Response
 | Name | Type | Description |
 |---|---|---|
-| success | `boolean` |  |
+| result | `boolean` | 0 = UNSET<br>1 = SUCCESS<br>2 = PAGE<br>3 = RETRY |
 | item\_templates | `enum (DownloadItemTemplatesResponse.ItemTemplate)` |  |
 | timestamp\_ms | `integer (uint64)` |  |
+| page\_offset | `integer`| |
 | template\_id | `string` |  |
 | pokemon\_settings | `unknown (Settings.Master.PokemonSettings)` |  |
 | item\_settings | `unknown (Settings.Master.ItemSettings)` |  |
@@ -432,6 +422,7 @@ Fetches information about a gym.
 | urls | `string` |  |
 | result | enum (GetGymDetailsResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_NOT\_IN\_RANGE<br> |
 | description | `string` |  |
+| secondary\_url | `string` | |
 
 #### `getHatchedEggs()` ⇒ `Promise`
 Returns all hatched eggs and information about them.
@@ -464,6 +455,7 @@ Fetches pokémons in an incense.
 | encounter\_location | `string` |  |
 | encounter\_id | `integer (fixed64)` |  |
 | disappear\_timestamp\_ms | `integer (int64)` |  |
+| pokemon\_display | `Data.PokemonDisplay` | |
 
 #### `getInventory(lastTimestamp)` ⇒ `Promise`
 Fetches the inventory with a delta (0 = load all).
@@ -493,6 +485,7 @@ Fetches all objects in the map.
 |---|---|---|
 | map\_cells | `unknown (Map.MapCell)` |  |
 | status | `unknown (Map.MapObjectsStatus)` |  |
+| time\_of\_day | `enum (GetMapObjectsReponse.TimeOfDay)` | 0 = NONE<br>1 = DAY<br>2 = NIGHT |
 
 #### `getPlayer()` ⇒ `Promise`
 Fetches player information.
@@ -525,18 +518,6 @@ Fetches player's profile.
 | success | `boolean` |  |
 | player\_data | `enum (PlayerData)` |  |
 
-#### `getSuggestedCodenames()` ⇒ `Promise`
-Suggests codenames.
-
-###### Params
-(no parameters required)
-
-###### Response
-| Name | Type | Description |
-|---|---|---|
-| codenames | `string` |  |
-| success | `boolean` |  |
-
 #### `incenseEncounter(encounterID, encounterLocation)` ⇒ `Promise`
 Triggered when encountering a pokémon spawned from an incense.
 
@@ -567,6 +548,22 @@ Requests rewards when level upping.
 | result | `enum (LevelUpRewardsResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = AWARDED\_ALREADY<br> |
 | items\_awarded | `unknown (Inventory.Item.ItemAward)` |  |
 | items\_unlocked | `unknown (Inventory.Item.ItemId)` |  |
+
+#### `listAvatarCustomizations(avatarType, slots, filters, start, limit) ⇒ `Promise`
+##### Params
+| Name | Type |
+|---|---|
+| avatarType | `enum (Data.Player.PlayerAvatarType)` |
+| slots | `enum (Enums.Slot)[]` |
+| filters | `enum (Enums.Fliter)[]` |
+| start | `integer` |
+| limit | `integer` |
+
+##### Response
+| Name | Type | Description |
+|---|---|---|
+| result | `enum (ListAvatarCustomizationsResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = FAILURE |
+| avatar\_customizations | `Data.Avatar.AvatarCustomization` |
 
 #### `markTutorialComplete(tutorialsCompleted, sendMarketingEmails, sendPushNotifications)` ⇒ `Promise`
 Completes the tutorial.
@@ -657,8 +654,19 @@ Changes player's avatar.
 ###### Response
 | Name | Type | Description |
 |---|---|---|
-| status | `enum (SetAvatarResponse.Status)` | 0 = UNSET<br>1 = SUCCESS<br>2 = AVATAR\_ALREADY\_SET<br>3 = FAILURE<br> |
+| status | `enum (SetAvatarResponse.Status)` | 0 = UNSET<br>1 = SUCCESS<br>2 = AVATAR\_ALREADY\_SET<br>3 = FAILURE<br>4 = SLOT\_NOT\_ALLOWED<br>5 = ITEM\_NOT\_OWNED<br>6 = INVALID\_AVATAR\_TYPE |
 | player\_data | `enum (PlayerData)` |  |
+
+#### `setAvatarItemAsViewed(avatarTemplateID)` ⇒ `Promise`
+##### Params
+| Name | Type |
+|---|---|
+| avatarTemplateIDs | `string[]` |
+
+##### Response
+| Name | Type | Description |
+|---|---|---|
+| result | `enum (SetAvatarItemAsViewedReponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = FAILURE |
 
 #### `setBuddyPokemon(pokemonID)` ⇒ `Promise`
 ###### Params
