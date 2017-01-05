@@ -621,13 +621,13 @@ Deletes an inventory item.
 | result | `enum (RecycleInventoryItemResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_NOT\_ENOUGH\_COPIES<br>3 = ERROR\_CANNOT\_RECYCLE\_INCUBATORS<br> |
 | new\_count | `integer (int32)` |  |
 
-#### `releasePokemon(pokemonID)` ⇒ `Promise`
-Releases (or transfers) a pokémon.
+#### `releasePokemon(pokemonIDs)` ⇒ `Promise`
+Releases (or transfers) one or multiple pokémon.
 
 ###### Params
 | Name | Type |
 |---|---|
-| pokemonID | `integer (fixed64)` |
+| pokemonIDs | `integer (fixed64)` or `integer[]` |
 
 ###### Response
 | Name | Type | Description |
