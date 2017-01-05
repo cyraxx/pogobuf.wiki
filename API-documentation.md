@@ -1,5 +1,6 @@
 ## API documentation
 
+* [`pogobuf.Client` options](pogobuf.Client-Options)
 * [`pogobuf.Client` methods](pogobuf.Client-Methods)
 * [`pogobuf.Client` Pokémon Go API methods](pogobuf.Client-Pokémon-Go-API-Methods)
 * [`pogobuf.Client` Events](Events)
