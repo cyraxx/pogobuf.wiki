@@ -3,6 +3,7 @@
 	* [Basic Usage](Usage#basic-usage)
 	* [Batch mode](Usage#batch-mode)
 	* [Examples](Usage#examples)
+	* [Using a hashing server](Using-a-hashing-server)
 * [API documentation](API-Documentation)
 	* [`pogobuf.Client` options](pogobuf.Client-Options)
 	* [`pogobuf.Client` methods](pogobuf.Client-Methods)
@@ -11,7 +12,6 @@
 	* [`pogobuf.GoogleLogin` methods](pogobuf.GoogleLogin-Methods)
 	* [`pogobuf.PTCLogin` methods](pogobuf.PTCLogin-Methods)
 	* [`pogobuf.Utils` methods](pogobuf.Utils-Methods)
-	* [Using a hashing server](Using-a-hashing-server)
 * Development
 	* [Status codes](Status-codes)
 	* [Useful resources](Useful-resources)
