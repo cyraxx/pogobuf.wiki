@@ -47,6 +47,12 @@ Enables automatic conversion of long.js objects to primitive types (<code>number
 **Type:** <code>boolean</code>  
 **Required:** false  
 **Default value:** `true`
+# includeRequestTypeInResponse
+If enabled, response objects include a `_requestType` attribute that contains the request type (like `POGOProtos.Networking.Requests.RequestType.GET_INVENTORY`). Useful to parse response objects.
+
+**Type:** <code>boolean</code>  
+**Required:** false  
+**Default value:** `false`
 # version
 API version to use for the encrypted signature generation, in pogodev hashing server format (i.e. `4500` corresponds to version 0.45)
 
