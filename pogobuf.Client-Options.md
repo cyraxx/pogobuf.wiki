@@ -54,7 +54,7 @@ If enabled, response objects include a `_requestType` attribute that contains th
 **Required:** false  
 **Default value:** `false`
 # version
-API version to use for the encrypted signature generation, in pogodev hashing server format (i.e. `4500` corresponds to version 0.45)
+API version to use for the encrypted signature generation, in pogo api format, like the one you pass to `downloadRemoteConfigVersion` (i.e. `4500` corresponds to version 0.45)
 
 **Type:** <code>number</code>  
 **Required:** false  
