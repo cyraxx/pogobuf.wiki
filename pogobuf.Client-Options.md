@@ -6,12 +6,12 @@ This page lists the available client options and their default value.
 Auth token as returned from one of the login classes
 
 **Type:** <code>string</code>  
-**Required:** false
+**Required:** true
 # authType
 Auth type (`ptc` or `google`)
 
 **Type:** <code>string</code>  
-**Required:** false
+**Required:** true
 # downloadSettings
 Whether or not to download and process settings from the Pokémon Go API during a call to `pogobuf.Client.init()`
 
