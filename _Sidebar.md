@@ -11,6 +11,7 @@
 	* [`pogobuf.GoogleLogin` methods](pogobuf.GoogleLogin-Methods)
 	* [`pogobuf.PTCLogin` methods](pogobuf.PTCLogin-Methods)
 	* [`pogobuf.Utils` methods](pogobuf.Utils-Methods)
+	* [Using a hashing server](Using-a-hashing-server)
 * Development
 	* [Status codes](Status-codes)
 	* [Useful resources](Useful-resources)
