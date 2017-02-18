@@ -141,6 +141,7 @@ Encounters a pokémon spawned from a lure (or a pokéstop).
 | result | `Result` |  |
 | pokemon\_data | `enum (PokemonData)` |  |
 | capture\_probability | `enum (Capture.CaptureProbability)` |  |
+| active\_item | `integer (ItemId)` | |
 
 #### `downloadItemTemplates(paginate, pageOffset, pageTimestamp)` ⇒ `Promise`
 Downloads item templates.
@@ -175,6 +176,10 @@ Downloads item templates.
 | iap\_settings | `unknown (Settings.Master.IapSettings)` |  |
 | pokemon\_upgrades | `unknown (Settings.Master.PokemonUpgradeSettings)` |  |
 | equipped\_badges | `unknown (Settings.Master.EquippedBadgeSettings)` |  |
+| quest\_settings | `unknown (Settings.Master.QuestSettings)` |  |
+| avatar\_customization\_settings | `unknown (Settings.Master.AvatarCustomizationSettings)` |  |
+| form\_settings | `unknown (Settings.Master.FormSettings)` |  |
+| gender\_settings | `unknown (Settings.Master.GenderSettings)` |  |
 
 #### `downloadRemoteConfigVersion(platform, deviceManufacturer, deviceModel, locale, appVersion)` ⇒ `Promise`
 Sends information about device and returns with asset and item template information.
@@ -235,6 +240,7 @@ Encounters a wild pokemon.
 | background | `Background` |  |
 | status | `Status` |  |
 | capture\_probability | `enum (Capture.CaptureProbability)` |  |
+| active\_item | `integer (ItemId)` | |
 
 #### `encounterTutorialComplete(pokemonID)` ⇒ `Promise`
 Triggered when player catches one of the starter pokémon.
@@ -272,6 +278,7 @@ Evolves a pokémon.
 | Name | Type |
 |---|---|
 | pokemonID | `integer (fixed64)` |
+| evolutionRequirementItemID | `integer (ItemId)` |
 
 ###### Response
 | Name | Type | Description |
@@ -438,6 +445,7 @@ Returns all hatched eggs and information about them.
 | experience\_awarded | `integer (int32)` |  |
 | candy\_awarded | `integer (int32)` |  |
 | stardust\_awarded | `integer (int32)` |  |
+| hatched\_pokemon | `enum (PokemonData)` |  |
 
 #### `getIncensePokemon()` ⇒ `Promise`
 Fetches pokémons in an incense.
@@ -526,6 +534,7 @@ Triggered when encountering a pokémon spawned from an incense.
 |---|---|
 | encounterID | `integer (int64)` |
 | encounterLocation | `string` |
+| active\_item | `integer (ItemId)` |  |
 
 ###### Response
 | Name | Type | Description |
@@ -541,6 +550,7 @@ Requests rewards when level upping.
 | Name | Type |
 |---|---|
 | level | `integer (int32)` |
+| avatar_template_ids | `string` |
 
 ###### Response
 | Name | Type | Description |
@@ -594,17 +604,6 @@ Gives a nickname to a pokémon.
 | Name | Type | Description |
 |---|---|---|
 | result | `enum (NicknamePokemonResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_INVALID\_NICKNAME<br>3 = ERROR\_POKEMON\_NOT\_FOUND<br>4 = ERROR\_POKEMON\_IS\_EGG<br> |
-
-#### `playerUpdate()` ⇒ `Promise`
-###### Params
-(no parameters required)
-
-###### Response
-| Name | Type | Description |
-|---|---|---|
-| wild\_pokemons | `unknown (Map.Pokemon.WildPokemon)` |  |
-| forts | `unknown (Map.Fort.FortData)` |  |
-| forts\_nearby | `integer (int32)` |  |
 
 #### `recycleInventoryItem(itemID, count)` ⇒ `Promise`
 Deletes an inventory item.
@@ -814,6 +813,21 @@ Hatches an egg.
 |---|---|---|
 | result | `enum (UseItemEggIncubatorResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = ERROR\_INCUBATOR\_NOT\_FOUND<br>3 = ERROR\_POKEMON\_EGG\_NOT\_FOUND<br>4 = ERROR\_POKEMON\_ID\_NOT\_EGG<br>5 = ERROR\_INCUBATOR\_ALREADY\_IN\_USE<br>6 = ERROR\_POKEMON\_ALREADY\_INCUBATING<br>7 = ERROR\_INCUBATOR\_NO\_USES\_REMAINING<br> |
 | egg\_incubator | `unknown (Inventory.EggIncubator)` |  |
+
+#### `useItemEncounter(itemID, encounterID, spawnPointGUID)` ⇒ `Promise`
+###### Params
+| Name | Type |
+|---|---|
+| itemID | `integer (ItemId)` |
+| encounterID | `integer (fixed64)` |
+| spawnPointGUID | `string` |
+
+###### Response
+| Name | Type | Description |
+|---|---|---|
+| status | `Status` |  |
+| capture\_probability | `enum (Capture.CaptureProbability)` |  |
+| active\_item | `integer (ItemId)` | |
 
 #### `useItemGym(itemID, gymID)` ⇒ `Promise`
 ###### Params
