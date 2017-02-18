@@ -23,7 +23,7 @@ See [options page](pogobuf.Client-Options) for description of available options.
 Sets the player's latitude and longitude.
 Note that this does not actually update the player location on the server, it only sets
 the location to be used in following API calls. To update the location on the server you
-probably want to call `playerUpdate`.
+need to make an API call.
 
 | Param | Type | Description |
 | --- | --- | --- |
