@@ -45,4 +45,4 @@ Clears the list of batched requests and aborts batch mode.
 Executes any batched requests.
 
 #### `getSignatureRateInfo()` ⇒ <code>Object</code>
-Gets rate limit infos from the latest signature server request, if applicable.
+Gets rate limit info from the latest signature server request, if applicable.
