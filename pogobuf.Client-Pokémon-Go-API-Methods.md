@@ -348,7 +348,7 @@ Recalls a fort pokémon.
 | fort\_details | `enum (FortDetailsResponse)` |  |
 
 #### `fortSearch(fortID, fortLatitude, fortLongitude)` ⇒ `Promise`
-Searches for forts.
+Searches a fort (collects items from a pokéstop).
 
 ###### Params
 | Name | Type |
@@ -781,6 +781,8 @@ Uses an incense.
 | applied\_incense | `unknown (Inventory.AppliedItem)` |  |
 
 #### `useItemCapture(itemID, encounterID, spawnPointID)` ⇒ `Promise`
+Uses a razz berry (legacy).
+
 ###### Params
 | Name | Type |
 |---|---|
@@ -800,7 +802,7 @@ Uses an incense.
 | target\_slow | `boolean` |  |
 
 #### `useItemEggIncubator(itemID, pokemonID)` ⇒ `Promise`
-Hatches an egg.
+Adds an egg to an incubator.
 
 ###### Params
 | Name | Type |
@@ -815,6 +817,8 @@ Hatches an egg.
 | egg\_incubator | `unknown (Inventory.EggIncubator)` |  |
 
 #### `useItemEncounter(itemID, encounterID, spawnPointGUID)` ⇒ `Promise`
+Uses a berry.
+
 ###### Params
 | Name | Type |
 |---|---|
