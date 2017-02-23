@@ -271,8 +271,8 @@ Equips a badge.
 | result | `enum (EquipBadgeResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = COOLDOWN\_ACTIVE<br>3 = NOT\_QUALIFIED<br> |
 | equipped | `enum (Player.EquippedBadge)` |  |
 
-#### `evolvePokemon(pokemonID)` ⇒ `Promise`
-Evolves a pokémon.
+#### `evolvePokemon(pokemonID, evolutionRequirementItemID)` ⇒ `Promise`
+Evolves a pokémon. Requirement item is optional.
 
 ###### Params
 | Name | Type |
