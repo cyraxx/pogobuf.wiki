@@ -634,21 +634,13 @@ Releases (or transfers) one or multiple pokémon.
 | result | `enum (ReleasePokemonResponse.Result)` | 0 = UNSET<br>1 = SUCCESS<br>2 = POKEMON\_DEPLOYED<br>3 = FAILED<br>4 = ERROR\_POKEMON\_IS\_EGG<br>5 = ERROR\_POKEMON\_IS\_BUDDY |
 | candy\_awarded | `integer (int32)` |  |
 
-#### `setAvatar(skin, hair, shirt, pants, hat, shoes, avatar, eyes, backpack)` ⇒ `Promise`
+#### `setAvatar(playerAvatar)` ⇒ `Promise`
 Changes player's avatar.
 
 ###### Params
 | Name | Type |
 |---|---|
-| skin | `integer (int32)` |
-| hair | `integer (int32)` |
-| shirt | `integer (int32)` |
-| pants | `integer (int32)` |
-| hat | `integer (int32)` |
-| shoes | `integer (int32)` |
-| avatar | `integer (int32)` |
-| eyes | `integer (int32)` |
-| backpack | `integer (int32)` |
+| playerAvater | `POGOProtos.Data.Player.PlayerAvatar` |
 
 ###### Response
 | Name | Type | Description |
